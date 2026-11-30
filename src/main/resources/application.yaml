@@ -1,3 +1,27 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: digital-wallet-ledger
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:15432/wallet_db
+    username: wallet_user
+    password: wallet_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: wallet_schema
+        format_sql: true
+  flyway:
+    enabled: true
+    schemas: wallet_schema
+    default-schema: wallet_schema
+    create-schemas: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
